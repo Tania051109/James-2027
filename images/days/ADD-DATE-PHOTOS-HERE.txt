@@ -1,0 +1,7 @@
+Want a little photo on a specific date in the calendar grid?
+Name it with the month and day number, and put it in this folder:
+
+  02-14.jpg   shows on February 14
+  06-21.jpg   shows on June 21
+
+.jpg, .jpeg or .png. You can delete this text file once your photos are in.

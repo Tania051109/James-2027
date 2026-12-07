@@ -1,0 +1,16 @@
+Put your photos in this folder. Use lowercase names.
+
+Each month's page has 3 photo spots:
+  jan.jpg    (the big framed photo)
+  jan-2.jpg  (polaroid)
+  jan-3.jpg  (polaroid)
+...and the same for feb, mar, apr, may, jun, jul, aug, sep, oct, nov, dec.
+
+The cover shows jan.jpg to dec.jpg plus jan-2.jpg and feb-2.jpg.
+
+.jpg, .jpeg, .png and .webp all work.
+iPhone .heic photos will not show in a browser: save or export them as JPG first.
+
+Photos on specific dates go in the "days" folder (see the note in there).
+Any spot without a photo shows a placeholder with the file name it wants.
+You can delete this text file once your photos are in.
