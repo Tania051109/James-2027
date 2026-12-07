@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our 2027</title>
+<meta name="claude:search" content="A 2027 photo calendar website styled like a hand-made scrapbook wall calendar. Each month has its own theme, with a photo collage, stickers and a big month title above a spiral binding, and a date grid below where photos can sit on special days. Month buttons and a cover page, made as a gift.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Caveat:wght@600;700&family=Fredoka:wght@600&family=Montserrat:wght@500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+/* VOICE  tender occasion: a hand-made gift, playful scrapbook energy
+   IDEA   a printed spiral wall calendar: collage page on top, date grid below, a new theme every month
+   PICTURE the hanging calendar itself: framed photos, polaroids, stickers and a cut-out month title
+   COLOUR each month brings its own ground, ink and accent; the room behind stays a quiet linen
+   TYPE   Abril Fatface cut-out titles, Pinyon Script, Fredoka bubble; Montserrat grid; Caveat notes
+   LAYOUT month chips across the top, one calendar centred (max 820px); phone keeps the same object, scaled */
+:root{--room:#efe7df;--room-ink:#4b3a35;--chip:#fffaf5;--chip-line:#e2d3c6}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--room:#1f1a1b;--room-ink:#efe2dc;--chip:#2c2527;--chip-line:#4a3d40}}
+:root[data-theme=dark]{--room:#1f1a1b;--room-ink:#efe2dc;--chip:#2c2527;--chip-line:#4a3d40}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--room);color:var(--room-ink);font:16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:clamp(18px,3vw,36px) max(3vw,12px) 28px}
+.months{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:6px;margin-bottom:clamp(18px,3vw,30px)}
+.months button{font:600 14px/1 Montserrat,system-ui,sans-serif;color:var(--room-ink);background:var(--chip);border:1.5px solid var(--chip-line);border-radius:999px;min-height:44px;padding:0 4px;cursor:pointer}
+.months button:hover{border-color:var(--room-ink)}
+.months button[aria-pressed=true]{background:var(--acc,#c2304f);border-color:var(--acc,#c2304f);color:#fff}
+button:focus-visible{outline:3px solid #f2b84b;outline-offset:2px}
+.stage{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(6px,2vw,18px)}
+.arrow{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--chip-line);background:var(--chip);color:var(--room-ink);cursor:pointer;display:grid;place-items:center}
+.arrow svg{width:20px;height:20px}
+.cal{container-type:inline-size;position:relative;perspective:1600px;touch-action:pan-y}
+.sheet{position:relative;border-radius:6px;overflow:hidden;box-shadow:0 2px 0 rgba(0,0,0,.06),0 18px 40px rgba(60,30,20,.22)}
+.top{position:relative;aspect-ratio:4/3.1;transform-origin:50% 0}
+.flipin .top{animation:flip .6s cubic-bezier(.2,.7,.2,1)}
+.flipin .bottom{animation:fade .5s ease}
+@keyframes flip{from{transform:rotateX(-70deg);opacity:.3}to{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.flipin .top,.flipin .bottom{animation:none}}
+.hole{position:absolute;top:2.2cqw;left:50%;width:2.4cqw;height:2.4cqw;margin-left:-1.2cqw;border-radius:50%;background:var(--room);box-shadow:inset 0 1px 2px rgba(0,0,0,.35);z-index:9}
+.slot{position:absolute;z-index:2}
+.pin{width:100%;height:100%}
+.pin .ph{width:100%;height:100%}
+.pin img{width:100%;height:100%;object-fit:cover;display:block}
+.f-polaroid{background:#fff;padding:1.3cqw 1.3cqw 4.6cqw;box-shadow:0 1cqw 2cqw rgba(0,0,0,.22)}
+.f-gold{padding:1.5cqw;background:linear-gradient(135deg,#9c6b16,#f7dc86 28%,#b7862a 52%,#ffe7a3 74%,#94650f);box-shadow:0 1cqw 2.4cqw rgba(0,0,0,.3),inset 0 0 0 .5cqw rgba(110,70,10,.35)}
+.f-gold>*{box-shadow:0 0 0 .4cqw #7a5410}
+.f-oval{padding:1.3cqw;border-radius:50%;background:linear-gradient(135deg,#9c6b16,#f7dc86 30%,#b7862a 55%,#ffe7a3 78%,#94650f);box-shadow:0 1cqw 2.4cqw rgba(0,0,0,.28)}
+.f-oval>*{border-radius:50%;overflow:hidden}
+.f-bubble{padding:2cqw;border-radius:5cqw;background:var(--fr);box-shadow:0 0 0 .8cqw #fff,0 1cqw 2.4cqw rgba(0,0,0,.22)}
+.f-bubble>*{border-radius:3cqw;overflow:hidden}
+.ph{position:relative;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,var(--p1),var(--p2))}
+.ph svg{width:28%;max-width:70px;height:auto;opacity:.9;margin-bottom:8%}
+.ph span{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);background:#fff;color:#7a3045;font:700 clamp(9px,1.7cqw,14px)/1.2 Montserrat,system-ui,sans-serif;padding:.4cqw 1.3cqw;border-radius:99px;white-space:nowrap}
+.f-oval .ph span{bottom:16%}
+.title{position:absolute;z-index:6;margin:0;line-height:.9;white-space:nowrap;pointer-events:none}
+.t-block{font:400 12.5cqw/0.9 "Abril Fatface",Georgia,serif;text-transform:uppercase;letter-spacing:.01em}
+.t-script{font:400 15cqw/1 "Pinyon Script",cursive}
+.t-bubble{font:600 12cqw/0.9 Fredoka,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.cut{text-shadow:.35cqw .35cqw 0 #fff,-.35cqw .35cqw 0 #fff,.35cqw -.35cqw 0 #fff,-.35cqw -.35cqw 0 #fff,0 .5cqw 0 #fff,0 -.5cqw 0 #fff,.5cqw 0 0 #fff,-.5cqw 0 0 #fff,.6cqw 1.2cqw 1.2cqw rgba(0,0,0,.3)}
+.glow{text-shadow:0 .5cqw 1.6cqw rgba(0,0,0,.45)}
+.stk{position:absolute;z-index:5;pointer-events:none;filter:drop-shadow(0 .4cqw .5cqw rgba(0,0,0,.25))}
+.stk svg{width:100%;height:auto;display:block}
+.spiral{position:relative;z-index:8;height:0;display:flex;justify-content:space-around;padding:0 3%}
+.spiral i{display:block;width:1.1cqw;height:4.6cqw;margin-top:-2.3cqw;border-radius:1cqw;background:linear-gradient(90deg,#6f6f74,#e9e9ee 45%,#8a8a90);box-shadow:0 .3cqw .4cqw rgba(0,0,0,.35)}
+.bottom{padding:4cqw 4cqw 4.5cqw}
+.bhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:1.6cqw}
+.note{font:700 clamp(17px,3.4cqw,28px)/1.1 Caveat,cursive;color:var(--acc)}
+.mlabel{font:700 clamp(11px,2cqw,16px)/1 Montserrat,system-ui,sans-serif;letter-spacing:.12em;color:var(--gink);white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--gline);border-left:1px solid var(--gline);background:var(--gbg)}
+.dow{font:600 clamp(9px,1.6cqw,12px)/1 Montserrat,system-ui,sans-serif;color:var(--gink);text-align:center;padding:1.3cqw 0;border-right:1px solid var(--gline);border-bottom:1px solid var(--gline);text-transform:uppercase;letter-spacing:.06em;overflow:hidden}
+.day{position:relative;aspect-ratio:1/.82;border-right:1px solid var(--gline);border-bottom:1px solid var(--gline);overflow:hidden}
+.day.blank{background:var(--gblank)}
+.day b{position:absolute;top:.7cqw;left:.9cqw;z-index:2;font:600 clamp(10px,1.9cqw,15px)/1 Montserrat,system-ui,sans-serif;color:var(--gink)}
+.day.pic b{background:#fff;padding:.3cqw .6cqw;border-radius:.6cqw}
+.day img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.day .sp{position:absolute;right:.6cqw;bottom:.5cqw;width:4cqw;z-index:2}
+.day small{position:absolute;left:.9cqw;right:.9cqw;bottom:.6cqw;font:700 clamp(10px,2cqw,16px)/1 Caveat,cursive;color:var(--acc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:4.5cqw}
+.day.today{box-shadow:inset 0 0 0 .5cqw var(--acc)}
+.cover .top{aspect-ratio:4/3.4}
+.cgrid{position:absolute;inset:7% 5% 5%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:1.6cqw}
+.ci{position:relative;background:#fff;padding:.8cqw;box-shadow:0 .6cqw 1.4cqw rgba(0,0,0,.2)}
+.ci:nth-child(3n){transform:rotate(2deg)}.ci:nth-child(4n){transform:rotate(-2.5deg)}
+.ci>*{width:100%;height:100%;object-fit:cover}
+.ci>img{display:block}
+.ccard{grid-column:2/5;grid-row:2/4;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 .8cqw 2cqw rgba(0,0,0,.2);padding:2cqw;z-index:3}
+.ccard h1{margin:0;font:400 17cqw/0.95 "Pinyon Script",cursive;color:#222}
+.ccard p{margin:0;font:400 6.5cqw/1 "Pinyon Script",cursive;color:#333}
+.ccard .for{font:700 clamp(15px,3cqw,24px)/1.1 Caveat,cursive;color:#b3263a;margin-top:1.4cqw}
+.open{display:block;margin:18px auto 0;font:600 15px/1 Montserrat,system-ui,sans-serif;color:#fff;background:#b3263a;border:0;border-radius:999px;min-height:46px;padding:0 24px;cursor:pointer}
+.legend{font-size:14px;text-align:center;margin:16px 0 0;opacity:.8}
+footer{text-align:center;font:700 22px/1.2 Caveat,cursive;padding:22px 16px 30px;opacity:.85}
+@media (max-width:700px){.months{grid-template-columns:repeat(7,minmax(0,1fr))}.months button:first-child{grid-column:span 1}}
+@media (max-width:560px){.stage{grid-template-columns:minmax(0,1fr)}.arrow{display:none}.months button{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="months" id="months" aria-label="Choose a month"></nav>
+  <div class="stage">
+    <button type="button" class="arrow" id="prev" aria-label="Previous page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="cal" id="cal"></div>
+    <button type="button" class="arrow" id="next" aria-label="Next page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <p class="legend">Boxes with a file name on them are placeholders until your photos are added.</p>
+  <footer id="foot">Made with love, just for you</footer>
+</div>
+
+<script>
+{
+/* =====================================================================
+   EDIT ME  Change the words between the quotes below.
+   ===================================================================== */
+
+// Shown on the cover under "2027 Calendar"
+const COVER_LINE = "A whole year of us";
+
+// The line at the very bottom of the page
+const FOOTER = "Made with love, just for you";
+
+// One little handwritten note per month (January first)
+const CAPTIONS = [
+  "New year, same favourite person",
+  "Be my valentine, every day",
+  "Bloom where you are planted",
+  "Spring is better with you",
+  "Sunsets and silly faces",
+  "Salty hair, sunny hearts",
+  "Our summer, our way",
+  "Making memories, as always",
+  "Cosy season with my best person",
+  "Spooky but still cute",
+  "So thankful for you",
+  "The best year, because of you"
+];
+
+// Special days get a little heart and a note. Format: "MM-DD": "what it is"
+// Add your own, like birthdays or the day you met: "06-21": "Your birthday!",
+const SPECIAL_DAYS = {
+  "01-01": "New Year",
+  "02-14": "Valentine's",
+  "10-31": "Halloween",
+  "12-25": "Christmas",
+  "12-31": "NYE"
+};
+
+// Change to true if you want weeks to start on Monday
+const WEEK_STARTS_MONDAY = false;
+
+/* ===================== end of EDIT ME ===================== */
+
+const YEAR = 2027;
+const KEYS = ["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"];
+const NAMES = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const SHORT = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const DOWS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const EXTS = ["jpg","jpeg","png","webp","JPG","JPEG","PNG"];
+const DAY_EXTS = ["jpg","jpeg","png"];
+
+/* ---------- stickers, drawn in SVG ---------- */
+const S = {
+  heart: c => `<svg viewBox="0 0 24 22"><path d="M12 21S1 14.5 1 7.2C1 3.6 3.7 1 7 1c2.2 0 4 1.3 5 3 1-1.7 2.8-3 5-3 3.3 0 6 2.6 6 6.2C23 14.5 12 21 12 21z" fill="${c}" stroke="#fff" stroke-width="1.5"/></svg>`,
+  star: c => `<svg viewBox="0 0 24 24"><path d="M12 1.5l3.2 6.6 7.3 1-5.3 5.1 1.3 7.2L12 18l-6.5 3.4 1.3-7.2L1.5 9.1l7.3-1z" fill="${c}" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/></svg>`,
+  sparkle: c => `<svg viewBox="0 0 24 24"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12C7 11 11 7 12 0z" fill="${c}"/></svg>`,
+  flower: (c, m = "#ffd54a") => `<svg viewBox="0 0 40 40"><g fill="${c}" stroke="#fff" stroke-width="1">${[0,72,144,216,288].map(a => `<ellipse cx="20" cy="9.5" rx="7" ry="9.5" transform="rotate(${a} 20 20)"/>`).join("")}</g><circle cx="20" cy="20" r="5.5" fill="${m}"/></svg>`,
+  leaf: c => `<svg viewBox="0 0 40 40"><path d="M20 2l4 9 7-4-1 9 8 1-6 7 4 6-9-1-1 9-6-6-6 6-1-9-9 1 4-6-6-7 8-1-1-9 7 4z" fill="${c}"/><path d="M20 12v26" stroke="rgba(0,0,0,.25)" stroke-width="1.6"/></svg>`,
+  snow: c => `<svg viewBox="0 0 40 40"><g stroke="${c}" stroke-width="3" stroke-linecap="round" fill="none">${[0,60,120].map(a => `<path transform="rotate(${a} 20 20)" d="M20 3v34M14 7l6 5 6-5M14 33l6-5 6 5"/>`).join("")}</g></svg>`,
+  berry: () => `<svg viewBox="0 0 40 44"><path d="M20 42C9 36 3 26 4 18c1-6 8-8 16-8s15 2 16 8c1 8-5 18-16 24z" fill="#e0283f" stroke="#fff" stroke-width="1.4"/><path d="M8 12l6-2-2-7 7 5 1-7 3 7 6-5-2 7 6 2-12 3z" fill="#3e9a3a"/>${[[13,22],[20,19],[27,22],[16,30],[24,30],[20,37]].map(([x,y]) => `<ellipse cx="${x}" cy="${y}" rx="1.1" ry="1.6" fill="#ffd9a0"/>`).join("")}</svg>`,
+  bow: c => `<svg viewBox="0 0 44 30"><path d="M22 14C14 2 2 2 3 12c1 8 11 8 19 2zM22 14c8-12 20-12 19-2-1 8-11 8-19 2z" fill="${c}" stroke="#fff" stroke-width="1.3"/><path d="M19 15l-7 14 5-2 3 3 2-14zM25 15l7 14-5-2-3 3-2-14z" fill="${c}"/><circle cx="22" cy="14" r="4" fill="${c}" stroke="#fff" stroke-width="1.3"/></svg>`,
+  shell: c => `<svg viewBox="0 0 40 36"><path d="M20 34L4 16C4 7 11 2 20 2s16 5 16 14z" fill="${c}" stroke="#fff" stroke-width="1.4"/><g stroke="rgba(0,0,0,.18)" stroke-width="1.4">${[-12,-6,0,6,12].map(x => `<path d="M20 33L${20+x} 4"/>`).join("")}</g><rect x="15" y="30" width="10" height="5" rx="2" fill="${c}"/></svg>`,
+  citrus: c => `<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="${c}" stroke="#fff" stroke-width="2"/><circle cx="20" cy="20" r="14" fill="#fff4c9"/><g fill="${c}" opacity=".75">${[0,45,90,135,180,225,270,315].map(a => `<path transform="rotate(${a} 20 20)" d="M20 20l-4-12.5a13 13 0 0 1 8 0z"/>`).join("")}</g></svg>`,
+  pumpkin: () => `<svg viewBox="0 0 44 38"><path d="M22 8c-2-4 0-7 3-7" stroke="#4d6b2c" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="13" cy="23" rx="10" ry="13" fill="#e8742a"/><ellipse cx="31" cy="23" rx="10" ry="13" fill="#e8742a"/><ellipse cx="22" cy="23" rx="10" ry="14" fill="#f58a33" stroke="#c85a18" stroke-width="1"/></svg>`,
+  sun: c => `<svg viewBox="0 0 40 40"><g stroke="${c}" stroke-width="3" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(a => `<path transform="rotate(${a} 20 20)" d="M20 2v5"/>`).join("")}</g><circle cx="20" cy="20" r="10" fill="${c}"/></svg>`,
+  pearl: () => `<svg viewBox="0 0 40 40">${[[10,12,7],[25,9,6],[30,24,7],[15,28,6]].map(([x,y,r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fbf7f2"/><circle cx="${x-2}" cy="${y-2}" r="${r/3}" fill="#fff"/>`).join("")}</svg>`
+};
+
+/* ---------- one theme per month ---------- */
+const dots = (a, b, s = 22) => `radial-gradient(${b} 22%,transparent 23%) 0 0/${s}px ${s}px,${a}`;
+const stripes = (a, b) => `repeating-linear-gradient(90deg,${a} 0 26px,${b} 26px 52px)`;
+const gingham = (a, b) => `linear-gradient(90deg,${b} 50%,transparent 0) 0 0/28px 28px,linear-gradient(${b} 50%,transparent 0) 0 0/28px 28px,${a}`;
+const waves = (a, b) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='60' height='24'><path d='M0 12c10-10 20-10 30 0s20 10 30 0' fill='none' stroke='${b}' stroke-width='3'/></svg>`)}") 0 0/60px 24px,${a}`;
+
+const THEMES = [
+  {bg: waves("#dfe9f6","#c3d6ee"), title:"#27466e", t:"block", acc:"#4f79b8", frame:"polaroid", p:["#bcd3f0","#f4f8fd"], st:[["sparkle","#fff"],["star","#f2c94c"],["snow","#fff"],["sparkle","#8fb0de"],["flower","#ffffff","#f2c94c"]], g:["#fbfdff","#cfdcee","#27466e","#eef3fa"]},
+  {bg: dots("#8f1d2c","#a52d3e"), title:"#fff4f2", t:"script", glow:true, acc:"#c22a3e", frame:"polaroid", p:["#f6b3be","#fde6ea"], st:[["berry"],["heart","#ff5a76"],["berry"],["bow","#f8c6d0"],["heart","#ffd1da"]], g:["#fff","#ebc1c8","#7c1a29","#f7dde1"]},
+  {bg: gingham("#fbf3d0","rgba(239,214,120,.35)"), title:"#b34a6a", t:"script", acc:"#c0567a", frame:"gold", p:["#f8c9d6","#fff6dc"], st:[["flower","#f497b5"],["flower","#ffd84f","#f08a2c"],["leaf","#8db36a"],["flower","#ffffff","#f6c445"],["bow","#f4a6c0"]], g:["#fffdf3","#ecdfae","#6b4f2a","#f7efcd"]},
+  {bg: dots("#b8c8ae","#a9bc9d",26), title:"#2f4a33", t:"block", acc:"#3e6b45", frame:"oval", p:["#d9e6cf","#f6faf1"], st:[["flower","#fff","#f4c84a"],["leaf","#6f9a59"],["star","#e8c45a"],["flower","#f6b6c8"],["shell","#f3e3d3"]], g:["#fafcf7","#ccd8c3","#2f4a33","#eaf0e4"]},
+  {bg: dots("#fff1df","#ffd8b5"), title:"#e4532c", t:"bubble", acc:"#e4532c", frame:"bubble", fr:"#f59ab9", p:["#ffb27a","#ffe1ec"], st:[["flower","#ee3e5f","#ffd34d"],["flower","#ff8a2a","#fff2a8"],["citrus","#ff9f2e"],["sparkle","#f59ab9"],["flower","#ff7aa2","#ffd34d"]], g:["#fffaf4","#f6d6bd","#a8401f","#fdeede"]},
+  {bg: waves("#d6efe8","#bfe3d9"), title:"#2b6b66", t:"block", acc:"#2f8c83", frame:"polaroid", p:["#9fd8cf","#f2fbf8"], st:[["shell","#fbe3d6"],["pearl"],["star","#f3c757"],["shell","#ffffff"],["sparkle","#ffffff"]], g:["#fbfefd","#c4e3db","#245955","#e7f5f1"]},
+  {bg: stripes("#f8c8d0","#cfe2f3"), title:"#c0283a", t:"block", acc:"#c0283a", frame:"polaroid", p:["#9cc7ee","#ffd6dd"], st:[["shell","#fff2e6"],["star","#e23a4b"],["heart","#3d6fb3"],["shell","#f8c8d0"],["sparkle","#ffffff"]], g:["#fff","#efc9cf","#9c2131","#fbe7ea"]},
+  {bg: dots("#fff3c4","#ffe27e"), title:"#d0651c", t:"bubble", acc:"#d0651c", frame:"bubble", fr:"#ffb43a", p:["#ffd36b","#fff6d9"], st:[["sun","#ffb52e"],["citrus","#f6c23a"],["flower","#fff","#ffb52e"],["citrus","#ff8a3d"],["sparkle","#ff8a3d"]], g:["#fffdf3","#f2deaa","#8a4a15","#fff4d1"]},
+  {bg: gingham("#efe2cf","rgba(176,128,84,.22)"), title:"#5b3a26", t:"script", acc:"#a8573a", frame:"gold", p:["#d9b99b","#f8efe3"], st:[["leaf","#c4683a"],["star","#d8a84a"],["bow","#a8573a"],["leaf","#d99a3d"],["flower","#fff","#d8a84a"]], g:["#fffcf7","#e2d2bd","#5b3a26","#f4ebde"]},
+  {bg: stripes("#fbe3c4","#f7d1a4"), title:"#c4501b", t:"block", acc:"#c4501b", frame:"polaroid", p:["#f4b077","#fff1de"], st:[["leaf","#e2621f"],["pumpkin"],["leaf","#c7362a"],["leaf","#f0a23a"],["star","#ffd35a"]], g:["#fffaf3","#f0d3b3","#8e3b16","#fbebd7"]},
+  {bg: dots("#3a1d21","#47262b",24), title:"#f5e6da", t:"script", glow:true, acc:"#b0715a", frame:"gold", p:["#7a4b4f","#c7a199"], st:[["leaf","#b0715a"],["star","#e5c27a"],["bow","#8c2f3a"],["leaf","#d29a54"],["sparkle","#e5c27a"]], g:["#fbf6f2","#d9c4bd","#3a1d21","#eee2dc"]},
+  {bg: dots("#e6eef9","#c8d8ef",20), title:"#b3262f", t:"block", acc:"#b3262f", frame:"oval", p:["#a9c1e6","#fdf1f2"], st:[["snow","#ffffff"],["star","#d32f3a"],["snow","#8eaedc"],["star","#2e5aa8"],["heart","#d32f3a"]], g:["#fbfcff","#cfdaea","#1f3e74","#edf2fa"]}
+];
+// photo slots [left, top, width, height, rotation] in % of the top page; stickers [left, top, width, rotation]
+const SLOT_POS = [[5,8,47,64,-2],[57,6,31,40,4],[62,46,30,39,-4]];
+const STK_POS = [[1,1,10,-14],[46,1,8,18],[89,2,9,12],[49,56,8,-10],[90,83,8,18]];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad = n => String(n).padStart(2, "0");
+const CAM = '<svg viewBox="0 0 64 52" aria-hidden="true"><rect x="2" y="10" width="60" height="40" rx="9" fill="#fff"/><rect x="20" y="2" width="24" height="12" rx="4" fill="#fff"/><circle cx="32" cy="30" r="12" fill="#f3a3b6"/><path d="M32 37s-6-3.5-6-7.3c0-2 1.4-3.3 3.1-3.3 1.2 0 2.3.7 2.9 1.6.6-.9 1.7-1.6 2.9-1.6 1.7 0 3.1 1.3 3.1 3.3 0 3.8-6 7.3-6 7.3z" fill="#fff"/></svg>';
+
+$("foot").textContent = FOOTER;
+
+/* ---------- photo finder: tries images/jan.jpg, .jpeg, .png ... ---------- */
+const found = {};
+function findPhoto(base, exts = EXTS) {
+  if (base in found) return Promise.resolve(found[base]);
+  return new Promise(done => {
+    let i = 0;
+    const next = () => {
+      if (i >= exts.length) { found[base] = null; return done(null); }
+      const src = base + "." + exts[i++];
+      const img = new Image();
+      img.onload = () => { found[base] = src; done(src); };
+      img.onerror = next;
+      img.src = src;
+    };
+    next();
+  });
+}
+function fillPhoto(el, base, label, alt, p) {
+  el.innerHTML = `<div class="ph" style="--p1:${p[0]};--p2:${p[1]}">${CAM}<span>${esc(label)}</span></div>`;
+  findPhoto(base).then(src => { if (src && el.isConnected) el.innerHTML = `<img src="${esc(src)}" alt="${esc(alt)}">`; });
+}
+
+/* ---------- month chips ---------- */
+$("months").innerHTML = `<button type="button" data-m="-1" aria-pressed="false">Cover</button>` +
+  SHORT.map((s, i) => `<button type="button" data-m="${i}" aria-pressed="false" aria-label="${NAMES[i]}">${s}</button>`).join("");
+
+const now = new Date();
+let current = -1;
+
+function renderCover() {
+  const slots = KEYS.concat(["jan-2", "feb-2"]);
+  const cells = slots.map((k, i) => `<div class="ci" data-k="${k}"></div>` +
+    (i === 5 ? `<div class="ccard"><h1>2027</h1><p>Calendar</p><div class="for" id="cline"></div></div>` : "")).join("");
+  $("cal").innerHTML = `<div class="sheet cover"><div class="top" style="background:${dots("#fdfbf8","#2b2b2b",16)}"><div class="hole"></div><div class="cgrid">${cells}</div></div></div><button type="button" class="open" id="open">Open the calendar</button>`;
+  $("cline").textContent = COVER_LINE;
+  document.querySelectorAll(".ci").forEach(el => fillPhoto(el, "images/" + el.dataset.k, el.dataset.k + ".jpg", "Us", ["#f2c3cf","#fbeef2"]));
+  $("open").addEventListener("click", () => show(0, true));
+  document.documentElement.style.setProperty("--acc", "#b3263a");
+}
+
+function renderMonth(m) {
+  const th = THEMES[m], key = KEYS[m], flip = m % 2 === 1;
+  const pos = (l, w) => flip ? 100 - l - w : l;
+  const slots = SLOT_POS.map(([l, t, w, h, r], i) => {
+    const frame = i === 0 ? th.frame : "polaroid";
+    return `<div class="slot f-${frame}" style="left:${pos(l, w)}%;top:${t}%;width:${w}%;height:${h}%;transform:rotate(${flip ? -r : r}deg)${th.fr ? ";--fr:" + th.fr : ""}"><div class="pin" data-k="${i === 0 ? key : key + "-" + (i + 1)}"></div></div>`;
+  }).join("");
+  const stickers = th.st.map(([type, c, c2], i) => {
+    const [l, t, w, r] = STK_POS[i];
+    return `<div class="stk" style="left:${pos(l, w)}%;top:${t}%;width:${w}%;transform:rotate(${flip ? -r : r}deg)">${S[type](c, c2)}</div>`;
+  }).join("");
+  const tcls = `title t-${th.t} ${th.glow ? "glow" : "cut"}`;
+  const tname = th.t === "script" ? NAMES[m] : NAMES[m].toUpperCase();
+
+  // the date grid
+  const first = new Date(YEAR, m, 1).getDay();
+  const offset = WEEK_STARTS_MONDAY ? (first + 6) % 7 : first;
+  const days = new Date(YEAR, m + 1, 0).getDate();
+  const dows = WEEK_STARTS_MONDAY ? DOWS.slice(1).concat(DOWS[0]) : DOWS;
+  const narrow = $("cal").clientWidth < 560;
+  const cells = dows.map(d => `<div class="dow">${narrow ? d.slice(0, 3) : d}</div>`);
+  for (let i = 0; i < offset; i++) cells.push('<div class="day blank"></div>');
+  for (let d = 1; d <= days; d++) {
+    const mmdd = pad(m + 1) + "-" + pad(d);
+    const label = SPECIAL_DAYS[mmdd];
+    const today = now.getFullYear() === YEAR && now.getMonth() === m && now.getDate() === d;
+    cells.push(`<div class="day${today ? " today" : ""}" data-d="${mmdd}"${label ? ` title="${esc(label)}"` : ""}><b>${d}</b>${label ? `<small>${esc(label)}</small><span class="sp">${S.heart(th.acc)}</span>` : ""}</div>`);
+  }
+  while (cells.length % 7) cells.push('<div class="day blank"></div>');
+
+  const gv = `--gbg:${th.g[0]};--gline:${th.g[1]};--gink:${th.g[2]};--gblank:${th.g[3]};--acc:${th.acc}`;
+  $("cal").innerHTML = `<div class="sheet" style="${gv}">
+    <div class="top" style="background:${th.bg}"><div class="hole"></div>${slots}${stickers}
+      <h2 class="${tcls}" style="${flip ? "right" : "left"}:4%;bottom:4%;color:${th.title}">${tname}</h2></div>
+    <div class="spiral" aria-hidden="true">${"<i></i>".repeat(24)}</div>
+    <div class="bottom" style="background:${th.g[0]}">
+      <div class="bhead"><span class="note" id="note"></span><span class="mlabel">${NAMES[m].toUpperCase()}, ${YEAR}</span></div>
+      <div class="grid">${cells.join("")}</div>
+    </div></div>`;
+  $("note").textContent = CAPTIONS[m] || "";
+  document.querySelectorAll("#cal .pin").forEach(el =>
+    fillPhoto(el, "images/" + el.dataset.k, el.dataset.k + ".jpg", `Us in ${NAMES[m]}`, th.p));
+  // photos on dates: images/days/02-14.jpg
+  document.querySelectorAll("#cal .day[data-d]").forEach(el => {
+    findPhoto("images/days/" + el.dataset.d, DAY_EXTS).then(src => {
+      if (!src || !el.isConnected) return;
+      const img = document.createElement("img");
+      img.src = src; img.alt = "";
+      el.prepend(img); el.classList.add("pic");
+      const sm = el.querySelector("small"); if (sm) sm.remove();
+    });
+  });
+  document.documentElement.style.setProperty("--acc", th.acc);
+}
+
+function show(m, animate) {
+  current = m;
+  document.querySelectorAll("#months button").forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.m) === m)));
+  if (m < 0) renderCover(); else renderMonth(m);
+  try { history.replaceState(null, "", "#" + (m < 0 ? "cover" : KEYS[m])); } catch (e) {}
+  if (animate) {
+    const cal = $("cal");
+    cal.classList.remove("flipin"); void cal.offsetWidth; cal.classList.add("flipin");
+  }
+}
+const go = step => show(((current + 1 + step + 13) % 13) - 1, true);
+
+$("months").addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(Number(b.dataset.m), true); });
+$("prev").addEventListener("click", () => go(-1));
+$("next").addEventListener("click", () => go(1));
+document.addEventListener("keydown", e => { if (e.key === "ArrowLeft") go(-1); if (e.key === "ArrowRight") go(1); });
+let sx = 0, sy = 0;
+$("cal").addEventListener("touchstart", e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, {passive: true});
+$("cal").addEventListener("touchend", e => {
+  const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+  if (Math.abs(dx) > 60 && Math.abs(dy) < 50) go(dx < 0 ? 1 : -1);
+}, {passive: true});
+
+const hashIndex = () => { const h = location.hash.slice(1).toLowerCase(); return h === "cover" ? -1 : KEYS.indexOf(h); };
+window.addEventListener("hashchange", () => {
+  const h = location.hash.slice(1).toLowerCase();
+  if (h !== "cover" && !KEYS.includes(h)) return;
+  const i = hashIndex(); if (i !== current) show(i, true);
+});
+show(hashIndex(), false);
+}
+</script>
+</body>
+</html>
